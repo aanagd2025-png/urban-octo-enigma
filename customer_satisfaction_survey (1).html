@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Satisfaction Survey</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 16px;
+    }
+
+    .form-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 36px 40px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: #111;
+    }
+
+    /* ── Field groups ── */
+    .field-group { margin-bottom: 20px; }
+
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #222;
+    }
+
+    .required { color: #c0392b; margin-left: 2px; }
+
+    /* Name row */
+    .name-row { display: flex; gap: 12px; }
+    .name-row .sub-field { flex: 1; }
+    .sub-label {
+      display: block;
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #bbb;
+      border-radius: 3px;
+      font-size: 0.9rem;
+      color: #111;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus { border-color: #888; }
+
+    /* ── Star rating ── */
+    .star-row { display: flex; gap: 4px; margin-bottom: 6px; }
+    .star-row input[type="radio"] { display: none; }
+    .star-row label {
+      font-size: 1.6rem;
+      color: #ddd;
+      cursor: pointer;
+      transition: color 0.1s;
+    }
+    /* fill stars up to checked */
+    .star-row input[type="radio"]:checked ~ label,
+    .star-row label:hover,
+    .star-row label:hover ~ label { color: #ddd; }
+
+    .star-row { direction: rtl; display: flex; }
+    .star-row label { direction: ltr; }
+    .star-row input[type="radio"]:checked ~ label { color: #e8a838; }
+    .star-row label:hover,
+    .star-row label:hover ~ label { color: #e8a838 !important; }
+
+    .star-caption { font-size: 0.8rem; color: #555; margin-top: 2px; }
+
+    /* ── Radio grid ── */
+    .grid-section { margin-bottom: 28px; }
+    .grid-section h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    thead th {
+      text-align: center;
+      color: #444;
+      font-weight: 500;
+      padding: 6px 4px;
+    }
+    thead th:first-child { text-align: left; }
+    tbody tr:nth-child(odd) { background: #fafafa; }
+    tbody td {
+      padding: 8px 4px;
+      text-align: center;
+      color: #333;
+    }
+    tbody td:first-child { text-align: left; padding-left: 8px; }
+
+    input[type="radio"].grid-radio {
+      width: 16px; height: 16px;
+      accent-color: #c0392b;
+      cursor: pointer;
+    }
+
+    /* ── Submit ── */
+    .submit-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 28px;
+      background: #c0392b;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .submit-btn:hover { background: #a93226; }
+
+    /* ── Success message ── */
+    #success-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #eafaf1;
+      border: 1px solid #27ae60;
+      border-radius: 4px;
+      color: #1e8449;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+<div class="form-card">
+  <h2>Customer Satisfaction Survey</h2>
+
+  <form id="surveyForm" novalidate>
+
+    <!-- Name -->
+    <div class="field-group">
+      <label class="field-label">Name <span class="required">*</span></label>
+      <div class="name-row">
+        <div class="sub-field">
+          <input type="text" id="firstName" name="firstName" required placeholder="First name" />
+          <span class="sub-label">First</span>
+        </div>
+        <div class="sub-field">
+          <input type="text" id="lastName" name="lastName" required placeholder="Last name" />
+          <span class="sub-label">Last</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="field-group">
+      <label class="field-label" for="email">Email <span class="required">*</span></label>
+      <input type="email" id="email" name="email" required placeholder="you@example.com" />
+    </div>
+
+    <!-- Star rating -->
+    <div class="field-group">
+      <label class="field-label">Your Experience <span class="required">*</span></label>
+      <div class="star-row" id="starRating">
+        <input type="radio" id="s5" name="experience" value="5" required /><label for="s5">&#9733;</label>
+        <input type="radio" id="s4" name="experience" value="4" /><label for="s4">&#9733;</label>
+        <input type="radio" id="s3" name="experience" value="3" /><label for="s3">&#9733;</label>
+        <input type="radio" id="s2" name="experience" value="2" /><label for="s2">&#9733;</label>
+        <input type="radio" id="s1" name="experience" value="1" /><label for="s1">&#9733;</label>
+      </div>
+      <p class="star-caption">Overall, how would you rate your experience with us?</p>
+    </div>
+
+    <!-- Satisfaction grid -->
+    <div class="grid-section">
+      <h3>How satisfied are you with <span class="required">*</span></h3>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Very Unsatisfied</th>
+            <th>Unsatisfied</th>
+            <th>Neutral</th>
+            <th>Satisfied</th>
+            <th>Very Satisfied</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Purchase</td>
+            <td><input type="radio" class="grid-radio" name="sat_purchase" value="1" required /></td>
+            <td><input type="radio" class="grid-radio" name="sat_purchase" value="2" /></td>
+            <td><input type="radio" class="grid-radio" name="sat_purchase" value="3" /></td>
+            <td><input type="radio" class="grid-radio" name="sat_purchase" value="4" /></td>
+            <td><input type="radio" class="grid-radio" name="sat_purchase" value="5" /></td>
+          </tr>
+          <tr>
+            <td>Service</td>
+            <td><input type="radio" class="grid-radio" name="sat_service" value="1" required /></td>
+            <td><input type="radio" class="grid-radio" name="sat_service" value="2" /></td>
+            <td><input type="radio" class="grid-radio" name="sat_service" value="3" /></td>
+            <td><input type="radio" class="grid-radio" name="sat_service" value="4" /></td>
+            <td><input type="radio" class="grid-radio" name="sat_service" value="5" /></td>
+          </tr>
+          <tr>
+            <td>Company Overall</td>
+            <td><input type="radio" class="grid-radio" name="sat_company" value="1" required /></td>
+            <td><input type="radio" class="grid-radio" name="sat_company" value="2" /></td>
+            <td><input type="radio" class="grid-radio" name="sat_company" value="3" /></td>
+            <td><input type="radio" class="grid-radio" name="sat_company" value="4" /></td>
+            <td><input type="radio" class="grid-radio" name="sat_company" value="5" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Likelihood grid -->
+    <div class="grid-section">
+      <h3>How likely are you to <span class="required">*</span></h3>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Very Unlikely</th>
+            <th>Unlikely</th>
+            <th>Neutral</th>
+            <th>Likely</th>
+            <th>Very Likely</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Buy from us again</td>
+            <td><input type="radio" class="grid-radio" name="like_buy" value="1" required /></td>
+            <td><input type="radio" class="grid-radio" name="like_buy" value="2" /></td>
+            <td><input type="radio" class="grid-radio" name="like_buy" value="3" /></td>
+            <td><input type="radio" class="grid-radio" name="like_buy" value="4" /></td>
+            <td><input type="radio" class="grid-radio" name="like_buy" value="5" /></td>
+          </tr>
+          <tr>
+            <td>Recommend our product to others</td>
+            <td><input type="radio" class="grid-radio" name="like_product" value="1" required /></td>
+            <td><input type="radio" class="grid-radio" name="like_product" value="2" /></td>
+            <td><input type="radio" class="grid-radio" name="like_product" value="3" /></td>
+            <td><input type="radio" class="grid-radio" name="like_product" value="4" /></td>
+            <td><input type="radio" class="grid-radio" name="like_product" value="5" /></td>
+          </tr>
+          <tr>
+            <td>Recommend our company to others</td>
+            <td><input type="radio" class="grid-radio" name="like_company" value="1" required /></td>
+            <td><input type="radio" class="grid-radio" name="like_company" value="2" /></td>
+            <td><input type="radio" class="grid-radio" name="like_company" value="3" /></td>
+            <td><input type="radio" class="grid-radio" name="like_company" value="4" /></td>
+            <td><input type="radio" class="grid-radio" name="like_company" value="5" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button type="submit" class="submit-btn">Submit</button>
+    <div id="success-msg">&#10003; Thank you! Your response has been recorded.</div>
+
+  </form>
+</div>
+
+<script>
+  document.getElementById('surveyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const required = [
+      'firstName','lastName','email','experience',
+      'sat_purchase','sat_service','sat_company',
+      'like_buy','like_product','like_company'
+    ];
+
+    let allFilled = true;
+    for (const name of required) {
+      const el = this.elements[name];
+      if (!el) { allFilled = false; break; }
+      if (el.type === 'text' || el.type === 'email') {
+        if (!el.value.trim()) { allFilled = false; el.focus(); break; }
+      } else {
+        // radio group
+        const checked = [...this.querySelectorAll(`[name="${name}"]:checked`)];
+        if (!checked.length) { allFilled = false; break; }
+      }
+    }
+
+    if (!allFilled) {
+      alert('Please fill in all required fields before submitting.');
+      return;
+    }
+
+    document.getElementById('success-msg').style.display = 'block';
+    this.reset();
+    setTimeout(() => {
+      document.getElementById('success-msg').style.display = 'none';
+    }, 4000);
+  });
+</script>
+</body>
+</html>
