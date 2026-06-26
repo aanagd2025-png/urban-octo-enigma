@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ABC Training Institute</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      min-height: 100vh;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: #2c3e6b;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      height: 52px;
+    }
+
+    .nav-brand {
+      color: #fff;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-brand span { font-size: 1.2rem; }
+
+    .nav-links { display: flex; gap: 4px; }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      color: #cdd5e0;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active {
+      background: #3d5080;
+      color: #fff;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ══ HOME PAGE ══ */
+    #home {
+      background: linear-gradient(135deg, #dce8f5 0%, #b8cfe8 100%);
+      min-height: calc(100vh - 52px);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    #home h1 {
+      font-size: 1.8rem;
+      color: #1a2a4a;
+      margin-bottom: 8px;
+    }
+
+    #home p.tagline {
+      font-size: 1rem;
+      color: #3a4a6a;
+      margin-bottom: 30px;
+    }
+
+    .video-box {
+      background: #111;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .video-screen {
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .video-screen .learn-text {
+      color: #fff;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .video-controls {
+      background: #222;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video-controls button {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 4px;
+      background: #555;
+      border-radius: 2px;
+    }
+
+    /* ══ COURSES PAGE ══ */
+    #courses {
+      background: linear-gradient(135deg, #2c3e6b 0%, #1a2a4a 100%);
+      min-height: calc(100vh - 52px);
+      padding: 40px 24px;
+    }
+
+    #courses h2 {
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+    }
+
+    .courses-grid {
+      display: flex;
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .course-col {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+
+    .course-col h3 {
+      color: #f0c040;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .course-col h3::before { content: "•"; color: #f0c040; font-size: 1.2rem; }
+
+    .course-col ul { list-style: none; padding-left: 10px; }
+    .course-col ul li {
+      color: #d0daf0;
+      font-size: 0.9rem;
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .course-col ul li::before { content: "•"; color: #a0b0d0; }
+
+    /* ══ SCHEDULE PAGE ══ */
+    #schedule {
+      background: linear-gradient(135deg, #6b3a2c 0%, #4a1a1a 100%);
+      min-height: calc(100vh - 52px);
+      padding: 40px 24px;
+    }
+
+    #schedule h2 {
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 2px solid rgba(255,255,255,0.3);
+      margin: 14px auto 24px;
+      max-width: 500px;
+    }
+
+    .schedule-table {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .schedule-table thead tr {
+      background: #8b1a1a;
+    }
+
+    .schedule-table thead th {
+      color: #fff;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .schedule-table tbody tr:nth-child(even) { background: #f7f0e8; }
+    .schedule-table tbody tr:nth-child(odd)  { background: #fff; }
+
+    .schedule-table tbody td {
+      padding: 12px 16px;
+      text-align: center;
+      color: #222;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* ══ REGISTER PAGE ══ */
+    #register {
+      background: linear-gradient(135deg, #2c3e6b 0%, #1a2a4a 100%);
+      min-height: calc(100vh - 52px);
+      padding: 40px 24px;
+    }
+
+    #register h2 {
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      margin-bottom: 28px;
+    }
+
+    .reg-form {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .form-row label {
+      color: #d0daf0;
+      font-size: 0.9rem;
+      width: 120px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .form-row input[type="text"],
+    .form-row input[type="email"],
+    .form-row input[type="tel"],
+    .form-row select,
+    .form-row textarea {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #5a6a9a;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 0.88rem;
+      color: #111;
+      outline: none;
+    }
+
+    .form-row textarea {
+      height: 70px;
+      resize: vertical;
+    }
+
+    .form-row select { cursor: pointer; }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .radio-group label {
+      width: auto;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #d0daf0;
+      cursor: pointer;
+    }
+
+    input[type="radio"] { accent-color: #4a90d9; cursor: pointer; }
+
+    .register-btn {
+      display: block;
+      margin: 24px auto 0;
+      padding: 12px 36px;
+      background: #c0392b;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .register-btn:hover { background: #a93226; }
+
+    #reg-success {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      background: #eafaf1;
+      border: 1px solid #27ae60;
+      border-radius: 4px;
+      color: #1e8449;
+      text-align: center;
+      font-size: 0.9rem;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand"><span>&#9776;</span> ABC Training Institute</div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home', this)">Home</button>
+    <button onclick="showPage('courses', this)">Courses</button>
+    <button onclick="showPage('schedule', this)">Schedule</button>
+    <button onclick="showPage('register', this)">Register</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <h1>Welcome to ABC Training Institute</h1>
+  <p class="tagline">Empowering Your Future with Quality Education</p>
+  <div class="video-box">
+    <div class="video-screen">
+      <div class="learn-text">LEARN TO<br>CODE</div>
+    </div>
+    <div class="video-controls">
+      <button>&#9654;</button>
+      <div class="progress-bar"></div>
+      <button>&#128266;</button>
+      <button>&#9654;&#9654;</button>
+      <button>&#9633;</button>
+    </div>
+  </div>
+</div>
+
+<!-- COURSES PAGE -->
+<div id="courses" class="page">
+  <h2>Our Courses</h2>
+  <div class="courses-grid">
+    <div class="course-col">
+      <h3>Web Development:</h3>
+      <ul>
+        <li>HTML &amp; CSS</li>
+        <li>JavaScript</li>
+        <li>React JS</li>
+      </ul>
+    </div>
+    <div class="course-col">
+      <h3>Programming Languages:</h3>
+      <ul>
+        <li>Python</li>
+        <li>Java</li>
+        <li>C++</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE PAGE -->
+<div id="schedule" class="page">
+  <h2>Course Schedule</h2>
+  <hr class="divider" />
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Course</th>
+        <th>Trainer</th>
+        <th>Duration</th>
+        <th>Mode</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>HTML &amp; CSS</td>
+        <td>Ashoka</td>
+        <td>2 Weeks</td>
+        <td>Online</td>
+      </tr>
+      <tr>
+        <td>Java</td>
+        <td>Ms. Rahul</td>
+        <td>4 Weeks</td>
+        <td>Offline</td>
+      </tr>
+      <tr>
+        <td>React JS</td>
+        <td>Mr. Anita</td>
+        <td>3 Weeks</td>
+        <td>Online</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- REGISTER PAGE -->
+<div id="register" class="page">
+  <h2>Student Registration</h2>
+  <div class="reg-form">
+
+    <div class="form-row">
+      <label>Name:</label>
+      <input type="text" id="regName" placeholder="Your full name" />
+    </div>
+
+    <div class="form-row">
+      <label>Email:</label>
+      <input type="email" id="regEmail" placeholder="you@example.com" />
+    </div>
+
+    <div class="form-row">
+      <label>Phone:</label>
+      <input type="tel" id="regPhone" placeholder="Phone number" />
+    </div>
+
+    <div class="form-row">
+      <label>Select Course:</label>
+      <select id="regCourse">
+        <option>HTML &amp; CSS</option>
+        <option>JavaScript</option>
+        <option>React JS</option>
+        <option>Python</option>
+        <option>Java</option>
+        <option>C++</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Gender:</label>
+      <div class="radio-group">
+        <label><input type="radio" name="gender" value="Male" checked /> Male</label>
+        <label><input type="radio" name="gender" value="Female" /> Female</label>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Message:</label>
+      <textarea id="regMessage" placeholder="Any message or query..."></textarea>
+    </div>
+
+    <button class="register-btn" onclick="submitReg()">Register Now</button>
+    <div id="reg-success">&#10003; Registration successful! We will contact you soon.</div>
+  </div>
+</div>
+
+<script>
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function submitReg() {
+    const name  = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+
+    if (!name || !email || !phone) {
+      alert('Please fill in Name, Email, and Phone.');
+      return;
+    }
+
+    const msg = document.getElementById('reg-success');
+    msg.style.display = 'block';
+    document.getElementById('regName').value = '';
+    document.getElementById('regEmail').value = '';
+    document.getElementById('regPhone').value = '';
+    document.getElementById('regMessage').value = '';
+    setTimeout(() => msg.style.display = 'none', 4000);
+  }
+</script>
+
+</body>
+</html>
