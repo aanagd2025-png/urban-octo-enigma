@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AuthApp – User Authentication</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1a2a4a, #2c3e6b);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: flex; justify-content: center; width: 100%; }
+
+    /* ── CARD ── */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 36px 40px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      text-align: center;
+      color: #1a2a4a;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #888;
+      font-size: 0.82rem;
+      margin-bottom: 24px;
+    }
+
+    /* ── FIELDS ── */
+    .field { margin-bottom: 16px; }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      color: #111;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus { border-color: #2c3e6b; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      width: 100%;
+      padding: 11px;
+      background: #2c3e6b;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #1a2a4a; }
+
+    .btn-red {
+      background: #c0392b;
+    }
+    .btn-red:hover { background: #a93226; }
+
+    /* ── SWITCH LINK ── */
+    .switch {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.83rem;
+      color: #666;
+    }
+
+    .switch a {
+      color: #2c3e6b;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .switch a:hover { text-decoration: underline; }
+
+    /* ── MESSAGE BOX ── */
+    .msg {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .msg.success { background: #eafaf1; border: 1px solid #27ae60; color: #1e8449; }
+    .msg.error   { background: #fdf0ee; border: 1px solid #c0392b; color: #c0392b; }
+
+    /* ── HOME PAGE EXTRAS ── */
+    .avatar {
+      width: 72px;
+      height: 72px;
+      background: #2c3e6b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      color: #fff;
+    }
+
+    .info-box {
+      background: #f0f4ff;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+
+    .info-box p {
+      color: #333;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .info-box p:last-child { margin-bottom: 0; }
+    .info-box span { font-weight: 600; color: #1a2a4a; }
+
+    .home-card { text-align: center; }
+    .home-card .subtitle { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- ══ REGISTER PAGE ══ -->
+  <div class="page active" id="page-register">
+    <div class="card">
+      <h2>&#128274; Create Account</h2>
+      <p class="subtitle">Register to get started</p>
+
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="regUser" placeholder="Enter username" />
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="Enter email" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="regPass" placeholder="Enter password" />
+      </div>
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" id="regPhone" placeholder="Enter phone number" />
+      </div>
+
+      <button class="btn" onclick="register()">Register</button>
+      <div class="msg" id="regMsg"></div>
+
+      <div class="switch">Already have an account? <a onclick="showPage('login')">Login here</a></div>
+    </div>
+  </div>
+
+  <!-- ══ LOGIN PAGE ══ -->
+  <div class="page" id="page-login">
+    <div class="card">
+      <h2>&#128275; Welcome Back</h2>
+      <p class="subtitle">Login to your account</p>
+
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="Enter username" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" />
+      </div>
+
+      <button class="btn" onclick="login()">Login</button>
+      <div class="msg" id="loginMsg"></div>
+
+      <div class="switch">Don't have an account? <a onclick="showPage('register')">Register here</a></div>
+    </div>
+  </div>
+
+  <!-- ══ HOME PAGE ══ -->
+  <div class="page" id="page-home">
+    <div class="card home-card">
+      <div class="avatar">&#128100;</div>
+      <h2 id="welcomeMsg">Welcome!</h2>
+      <p class="subtitle">You are successfully logged in.</p>
+
+      <div class="info-box">
+        <p>&#128231; Email: <span id="dispEmail">-</span></p>
+        <p>&#128222; Phone: <span id="dispPhone">-</span></p>
+      </div>
+
+      <button class="btn btn-red" onclick="logout()">&#128274; Logout</button>
+    </div>
+  </div>
+
+<script>
+  // ── Page switcher ──
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+  }
+
+  // ── Show message helper ──
+  function showMsg(id, text, type) {
+    const el = document.getElementById(id);
+    el.innerHTML = text;
+    el.className = 'msg ' + type;
+    el.style.display = 'block';
+  }
+
+  function hideMsg(id) {
+    const el = document.getElementById(id);
+    el.style.display = 'none';
+  }
+
+  // ── REGISTER ──
+  function register() {
+    const username = document.getElementById('regUser').value.trim();
+    const email    = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPass').value.trim();
+    const phone    = document.getElementById('regPhone').value.trim();
+
+    if (!username || !email || !password || !phone) {
+      showMsg('regMsg', 'All fields are required.', 'error');
+      return;
+    }
+
+    localStorage.setItem('auth_username', username);
+    localStorage.setItem('auth_password', password);
+    localStorage.setItem('auth_email',    email);
+    localStorage.setItem('auth_phone',    phone);
+
+    showMsg('regMsg', '&#10003; Registration Successful! Redirecting to login...', 'success');
+
+    // Clear fields
+    ['regUser','regEmail','regPass','regPhone'].forEach(id => document.getElementById(id).value = '');
+
+    setTimeout(() => {
+      hideMsg('regMsg');
+      showPage('login');
+    }, 1600);
+  }
+
+  // ── LOGIN ──
+  function login() {
+    const username = document.getElementById('loginUser').value.trim();
+    const password = document.getElementById('loginPass').value.trim();
+
+    if (!username || !password) {
+      showMsg('loginMsg', 'All fields are required.', 'error');
+      return;
+    }
+
+    const storedUser = localStorage.getItem('auth_username');
+    if (!storedUser) {
+      showMsg('loginMsg', 'No account found. Please register first.', 'error');
+      return;
+    }
+
+    const storedPass = localStorage.getItem('auth_password');
+
+    if (username === storedUser && password === storedPass) {
+      localStorage.setItem('auth_loggedin', 'true');
+      showMsg('loginMsg', '&#10003; Login successful! Redirecting...', 'success');
+
+      ['loginUser','loginPass'].forEach(id => document.getElementById(id).value = '');
+
+      setTimeout(() => {
+        hideMsg('loginMsg');
+        loadHome();
+      }, 1200);
+    } else {
+      showMsg('loginMsg', 'Invalid Username or Password.', 'error');
+    }
+  }
+
+  // ── LOAD HOME ──
+  function loadHome() {
+    const username = localStorage.getItem('auth_username') || 'User';
+    const email    = localStorage.getItem('auth_email')    || '-';
+    const phone    = localStorage.getItem('auth_phone')    || '-';
+
+    document.getElementById('welcomeMsg').textContent = 'Welcome, ' + username + '!';
+    document.getElementById('dispEmail').textContent  = email;
+    document.getElementById('dispPhone').textContent  = phone;
+
+    showPage('home');
+  }
+
+  // ── LOGOUT ──
+  function logout() {
+    localStorage.removeItem('auth_loggedin');
+    alert('Logged out successfully.');
+    showPage('login');
+  }
+
+  // ── On load: check if already logged in ──
+  window.onload = function() {
+    if (localStorage.getItem('auth_loggedin') === 'true') {
+      loadHome();
+    }
+  };
+</script>
+</body>
+</html>
